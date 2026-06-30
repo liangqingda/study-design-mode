@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>代理模式</title>
+</head>
+<body>
+  
+  <script>
+
+    let proxyObj = (function() {
+      let obj = {
+        name: 'dream',
+        age: 24,
+      };
+      let fn = () => {console.log('函数执行')};
+      return new Proxy(fn, {
+        get(obj, key, proxyObj) {
+          return obj[key];
+        },
+        set(target, key, value, receiver) {
+          target[key] = value;
+        },
+        apply(a, b, c) {
+          console.log(a,b, c);
+          a();
+        }
+      })
+    })();
+    proxyObj(1, 2, 3);
+
+  </script>
+
+</body>
+</html>

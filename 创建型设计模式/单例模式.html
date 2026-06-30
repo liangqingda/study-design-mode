@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创造型设计模式之单例模式</title>
+</head>
+<body>
+  <script>
+    // 饿汉
+    var single1 = {
+      a: function() {
+        this.c += 1;
+        console.log('a', this.c);
+      },
+      b: function() {
+        this.c += 1;
+        console.log('b', this.c);
+      },
+      c: 0,
+    };
+    console.log('最简单方式实现饿汉执行结果：');
+    console.log(single1.a()); // 1
+    console.log(single1.b()); // 2
+    console.log(single1.a === single1.a); // true
+    console.log(single1.b === single1.b); // true
+
+    // 闭包饿汉
+    var single2 = (function() {
+      var num = 10;
+      return {
+        a: function() {
+          num += 1;
+          console.log('a: ', num);
+        },
+        b: function() {
+          num += 1;
+          console.log('b: ', num);
+        },
+      }
+    })();
+    console.log('闭包饿汉式开始执行结果：')
+    console.log(single2.a()); // 11
+    console.log(single2.b()); // 12
+    console.log(single2.a === single2.a); // true
+    console.log(single2.b === single2.b); // true
+
+    // es5懒汉式
+    var Single1 = (function() {
+      var ins = null;
+      return function(name, age) {
+        if (!ins) {
+          this.name = name;
+          this.age = age;
+          ins = this;
+        }
+
+        return ins;
+      }
+    })();
+    console.log('es5懒汉式执行结果：');
+    var a = new Single1('dream', 24);
+    var b = new Single1('carry', 25);
+    console.log('a === b?', a === b); // true
+
+    // es6懒汉式
+    let Single2 = (function() {
+      let ins = null;
+      return class {
+        constructor(name, age) {
+          this.name = name;
+          this.age = age;
+          if (!ins) {
+            ins = this;
+          }
+
+          return ins;
+        }
+
+        setName(name) {
+          this.name = name;
+        }
+
+        setAge(age) {
+          this.age = age;
+        }
+
+        getName() {
+          return this.name;
+        }
+
+        getAge() {
+          return this.age;
+        }
+      }
+    })();
+    console.log('es6懒汉式执行结果：');
+    let sin1 = new Single2('dream', 24);
+    let sin2 = new Single2('carry', 25);
+    sin2.setAge(35);
+    sin2.setName('bala'); // 修改sin2，sin1也会跟着变 因为是一个对象
+    console.log(sin1.getAge(), sin1.getName());
+    console.log(sin2.getAge(), sin2.getName());
+    console.log('sin1 === sin2?', sin1 === sin2);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>装饰者模式</title>
+</head>
+<body>
+  
+  <script>
+
+  class DemandList {
+    constructor(version, listObj) {
+      // version 版本
+      this.version = version;
+      // listObj 需求列表
+      for (let [key, val] of Object.entries(listObj)){
+        this[key] = val;
+      }
+    }
+  }
+
+  // 装饰器 -- 当前version后续添加了需求 通过装饰器来为当前版本需求实例添加需求；与直接改需求单实例的参数的好处就是，可以详细的记录添加了几次，每次的具体内容是什么；
+  function decrator(handleObj) {
+    for(let [key, val] of Object.entries(handleObj)) {
+      this[key] = val;     
+    }
+      
+    return this;
+  }
+
+  // 实例化一个需求单实例
+  let demand = new DemandList('1.0', {
+    demand1: '需求1内容',
+    demand2: '需求2内容',
+    // ...
+  });
+
+  // 第一次添加需求
+  demand = decrator.call(demand, {
+    demandAdd1: '内容1',
+    demandAdd2: '内容2',
+    // ...
+  });
+  console.log(demand)
+
+  </script>
+
+</body>
+</html>

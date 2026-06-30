@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>享元模式</title>
+</head>
+<body>
+  
+  <script>
+
+    let ClassInfo = (function(){
+      let ins = {};
+      class singleTea {
+        constructor(tId, tName, tClass) {
+          if (ins[tId]) {
+            return ins[tId];
+          }
+
+          this.tId = tId;
+          this.tName = tName;
+          this.tClass = tClass;
+          ins[tId] = this;
+        }
+      }
+
+      return class {
+        constructor(time, tId, tName, tClass) {
+          this.time = time;
+          this.teacher = new singleTea(tId, tName, tClass);
+        }
+
+        print() {
+          console.log(`今天${this.time}由编号为${this.teacher.tId}的${this.teacher.tName}老师给大家上${this.teacher.tClass}课`);
+        }
+      }
+    })();
+
+    let class1 = new ClassInfo('2:45', '001', '李四', '数学');
+    let class2 = new ClassInfo('3:45', '003', '张三', '英语');
+    let class3 = new ClassInfo('4:45', '003', '张三', '英语');
+    let class4 = new ClassInfo('5:45', '001', '李四', '数学');
+    class1.print();
+    class2.print();
+    class3.print();
+    class4.print();
+  </script>
+
+</body>
+</html>

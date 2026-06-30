@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+  <script>
+
+    const a = (val) => {
+      if (val <= 500) {
+        console.log('a处理');
+      } else {
+        return 'next';
+      }
+    }
+
+    const b = val => {
+      if (val <= 1000) {
+        console.log('b处理');
+      } else {
+        return 'next';
+      }
+    }
+
+    const c = val => {
+      if (val <= 1500) {
+        console.log('c处理');
+      } else {
+        return 'next';
+      }
+    }
+
+    const d = val => {
+      if (val <= 2000) {
+        console.log('d处理');
+      } else {
+        return 'next';
+      }
+    }
+
+    class Makabaka {
+      constructor () {
+        this.shunxu = [];
+        this.length = 0;
+      }
+
+      setShunxu(...rest) {
+        this.shunxu = rest
+      }
+
+      request(val, index = 0) {
+        if (!this.shunxu[index]) {
+          console.log('方法不存在');
+          return;
+        }
+        
+        const returnVal = this.shunxu[index](val);
+        if (returnVal === 'next') {
+          this.request(val, ++index);
+        }
+      }
+    }
+
+    const obj = new Makabaka();
+    obj.setShunxu(a, b, c, d);
+    obj.request(600) // b处理
+    obj.request(400) // a处理
+    obj.request(1100) // c处理
+    obj.request(1800) // d处理
+    obj.request(100, 3) // 越级处理 让d来处理
+    obj.request(1000, 0) // 还是b处理
+
+  </script>
+
+</body>
+</html>

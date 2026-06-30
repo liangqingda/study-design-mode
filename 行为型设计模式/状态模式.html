@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+  <script>
+
+    let Strategy = (function() {
+      let allType = {
+        vip: function(price) {
+          return price * 0.8;
+        },
+        superVip: function(price) {
+          return price * 0.5;
+        },
+        ordinary: function(price) {
+          return price;
+        }
+      }
+
+      return function(type, price) {
+        return allType[type] && allType[type](price);
+      }
+    })();
+
+    console.log(Strategy('vip', 1000));
+
+  </script>
+
+</body>
+</html>

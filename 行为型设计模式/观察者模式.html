@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>观察者模式</title>
+</head>
+<body>
+  
+  <script>
+
+    // 观察者模式又叫发布-订阅模式
+    class Observer {
+      constructor() {
+        this.queue = {};
+      }
+
+      // 订阅
+      subscribe({ id, zhubo, res }) {
+        if (!this.queue[zhubo]) {
+          this.queue[zhubo] = {};
+        }
+
+        this.queue[zhubo][id] = res;
+        console.log('订阅成功！');
+      }
+
+      // 发布
+      trigger(key) {
+        let arrFn = this.queue[key];
+        if (!arrFn) return;
+        for (let fn of Object.values(arrFn)) {
+          fn();
+        }
+      }
+
+      // 取消订阅
+      unSubscribe(id, zhubo) {
+        let obj = this.queue[zhubo];
+        if (!obj) return;
+        delete this.queue[zhubo][id];
+      }
+    }
+
+    let obs = new Observer();
+    obs.subscribe({
+      id: 'dream',
+      zhubo: 'goudan',
+      res: function() {
+        console.log('dream: 狗蛋开播了，马上来！')
+      }
+    });
+    obs.subscribe({
+      id: 'dachui',
+      zhubo: 'goudan',
+      res: function() {
+        console.log('dachui: 秀儿开播了，马上来！');
+      }
+    });
+    obs.unSubscribe('dachui', 'goudan')
+    obs.trigger('goudan');
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模板方法模式</title>
+</head>
+<body>
+  
+  <script>
+
+    // 以经典的泡茶喝泡咖啡示例
+    class Drinks {
+      constructor() {
+
+      }
+
+      exe() {
+        this.firstStep();
+        this.secondStep();
+        this.thirdStep();
+        this.fourthStep();
+      }
+
+      firstStep() {
+        console.log('烧开水');
+      }
+
+      secondStep() {
+        throw new Error('子类需重写secondStep方法');
+      }
+
+      thirdStep() {
+        console.log('倒入杯子');
+      }
+
+      fourthStep() {
+        throw new Error('子类需重写fourthStep方法');
+      }
+    }
+
+    class Tea extends Drinks {
+      constructor() {
+        super();
+      }
+
+      secondStep() {
+        console.log('浸泡茶叶');
+      }
+
+      fourthStep() {
+        console.log('加柠檬');
+      }
+    }
+
+    class Coffee extends Drinks {
+      constructor() {
+        super();
+      }
+
+      secondStep() {
+        console.log('冲泡咖啡');
+      }
+
+      fourthStep() {
+        console.log('加糖');
+      }
+    }
+
+    const tea = new Tea();
+    const coffee = new Coffee();
+    tea.exe();
+    coffee.exe();
+
+  </script>
+
+</body>
+</html>

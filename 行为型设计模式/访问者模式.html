@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+
+let a = {
+  addAtr(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+
+a.addAtr('dream', 24);
+let b = {};
+// 现在想让b也通过a的addAtr方法来为自己增加属性，只是借助a的方法，而自己不需要有；此时用call等就可以实现访问者模式
+a.addAtr.call(b, 'bala', 20);
+console.log(a, b)
+
+  </script>
+</body>
+</html>

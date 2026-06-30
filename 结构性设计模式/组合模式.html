@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>结构性设计模式之组合模式</title>
+</head>
+<body>
+  
+  <script>
+
+    class Abstract {
+      constructor() {
+
+      }
+
+      add() {
+        throw new Error('add方法必须重写');
+      }
+
+      print() {
+        throw new Error('print方法必须重写');
+      }
+    }
+
+    // 最终菜单
+    class Menu extends Abstract {
+      constructor(order) {
+        super();
+        this.order = order;
+        this.list = [];
+      }
+      
+      // 用于添加子菜单
+      add(...rest) {
+        // 添加进list里的item是Category的实例
+        rest.forEach((item) => {
+          this.list.push(item);
+        });
+      }
+
+      print() {
+        console.group(`第${this.order}号桌点的菜单如下：`);
+        this.list.forEach((item) => {
+          item.print();
+        });
+        return this;
+      }
+    }
+
+    class Category extends Abstract {
+      constructor(name) {
+        super();
+        this.name = name;
+        this.list = [];
+      }
+
+      add(...rest) {
+        // 添加进list里的item是Item的实例
+        rest.forEach((item) => {
+          this.list.push(item);
+        });
+        return this;
+      }
+
+      print() {
+        console.group(`${this.name}：`);
+        this.list.forEach((item) => {
+          item.print();
+        });
+      }
+    }
+
+    class Item extends Abstract {
+      constructor(name, num) {
+        super();
+        this.name = name;
+        this.num = num;
+      }
+
+      add() {}
+
+      print() {
+        console.log(`${this.name}，数量：${this.num}`);
+      }
+    }
+
+    const menu1 = new Menu('18');
+    menu1.add(
+      new Category('主食').add(
+        new Item('包子', 10),
+        new Item('大米饭', 2),
+      ),
+      new Category('主菜').add(
+        new Item('红烧肉', 1),
+        new Item('香辣肉丝', 1),
+      ),
+      new Category('饮料').add(
+        new Item('冰红茶', 1),
+      ),
+    );
+    menu1.print();
+
+  </script>
+
+</body>
+</html>

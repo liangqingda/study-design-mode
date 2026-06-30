@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创造型设计模式之建造者模式</title>
+</head>
+<body>
+
+  <script>
+
+    let Builder = (function() {
+      let Obj = null;
+      function setRooms(room) {
+        // 中间对room做一些复杂处理
+        Obj.room = room;
+      }
+
+      function setArea(area) {
+        // 中间对area做一些复杂处理
+        Obj.area = area;
+      }
+
+      function setStyle(style) {
+        // 中间做一些复杂处理
+        Obj.style = style || '常规风格';
+      }
+
+      return class {
+        constructor(room, area, style) {
+          Obj = this;
+          setRooms(room);
+          setArea(area);
+          setStyle(style);
+        }
+      }
+    })();
+    const house1 = new Builder(3, 100, '小清新');
+    const house2 = new Builder(4, 200, '欧美');
+    const house3 = new Builder(2, 80);
+    console.log(house1, house2, house3);
+
+  </script>
+  
+</body>
+</html>

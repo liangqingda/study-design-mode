@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <script>
+
+    // 简单工厂模式
+    let Shop = (function() {
+      class Noodles {
+        constructor(num) {
+          this.name = '面条';
+          this.num = num;
+        }
+      }
+
+      class Beef {
+        constructor(num) {
+          this.name = '牛肉';
+          this.num = num;
+        }
+      }
+
+      class Grill {
+        constructor(num) {
+          this.name = '烧烤';
+          this.num = num;
+        }
+      }
+
+      return function(name, num) {
+        let Obj = null;
+        switch(name) {
+          case 'Noodles':
+            Obj = new Noodles(num);
+            break;
+          case 'Beef':
+            Obj = new Beef(num);
+            break;
+          case 'Grill':
+            Obj = new Grill(num);
+            break;
+          default:
+            throw new Error('请检查参数');
+            break;
+        }
+
+        return Obj;
+      }
+    })();
+
+    const noodles = new Shop('Noodles', 10);
+    const beef = new Shop('Beef', 20);
+    const grill = new Shop('Grill', 30);
+    console.log('简单工厂模式：');
+    console.log(noodles, beef, grill);
+
+    // 工厂方法模式
+    class Shop2 {
+      constructor(name, num) {
+        if (typeof this[name] === 'function') {
+          this[name](num);
+        } else {
+          throw new Error('请检查参数');
+        }
+      }
+
+      noodles(num) {
+        this.name = '面条';
+        this.num = num;
+      }
+
+      beef(num) {
+        this.name = '牛肉';
+        this.num = num;
+      }
+
+      grill(num) {
+        this.name = '烧烤';
+        this.num = num;
+      }
+    }
+
+    const noodles2 = new Shop2('noodles', 10);
+    const beef2 = new Shop2('beef', 20);
+    const grill2 = new Shop2('grill', 30);
+    console.log('工厂方法模式：');
+    console.log(noodles2, beef2, grill2);
+
+  </script>
+  
+</body>
+</html>

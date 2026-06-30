@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+  <script>
+    // 模拟多人战队赛游戏
+    class Player {
+      constructor(name, team) {
+        /**
+         * name 玩家游戏昵称
+         * team 玩家所在战队
+         * state 玩家生存状态
+         */
+        this.name = name;
+        this.team = team;
+        this.isDead = false;
+        new PlayerDirector().addPlayer(this);
+      }
+
+      win() {
+        console.log(`${this.name}胜利`);
+      }
+
+      lose() {
+        console.log(`${this.name}失败`);
+      }
+
+      exit() {
+        console.log(`${this.name}退出游戏`);
+        new PlayerDirector().removePlayer(this);
+      }
+
+      die() {
+        this.isDead = true;
+        console.log(`${this.name}死亡`);
+        new PlayerDirector().playerDead(this);
+      }
+    }
+
+    // 中介
+    const PlayerDirector = (function() {
+      // 单例
+      let ins = null;
+      return class {
+        constructor() {
+          if (ins) return ins;
+          ins = this;
+          // 所有的战队
+          this.teams = {};
+        }
+
+        addPlayer(player) {
+          // 玩家要参加的队伍名
+          const { team } = player;
+          // 如果玩家要参加的队伍不存在就新成立一个队伍
+          this.teams[team] = this.teams[team] || [];
+          // 将玩家添加到队伍
+          this.teams[team].push(player);
+        }
+
+        removePlayer(player) {
+          // 玩家所在战队
+          const { team } = player;
+          // 该战队所有玩家
+          const allPlayers = this.teams[team] || [];
+          // 将该玩家过滤掉
+          this.teams[team] = allPlayers.filter(item => item !== player);
+        }
+
+        changeTeam(player, newTeam) {
+          // 从原队伍中删除
+          this.removePlayer(player);
+          // 改变玩家队伍
+          player.team = newTeam;
+          // 添加到新队伍
+          this.addPlayer(player);
+        }
+
+        playerDead(player) {
+          const { team } = player;
+          // 玩家所在队伍
+          const PlayerTeam = this.teams[team];
+          // 该战队存活玩家的数量
+          const aliveNum = PlayerTeam.filter(item => item.isDead).length;
+          // 该队伍是否所有玩家全部阵亡
+          let allDead = aliveNum === PlayerTeam.length;
+          if (allDead) {
+            // 所有玩家死亡，那么本队战败，所有玩家失败
+            console.log(`${team}战队已战败`);
+            PlayerTeam.forEach((item) => {
+              item.lose();
+            });
+            // 除已败战队的其它战队
+            const otherTeams = Object.keys(this.teams).filter(item => item !== team);
+            otherTeams.forEach((item) => {
+              console.log(`${item}战队胜利`);
+              this.teams[item].forEach((player) => {
+                player.win();
+              });
+            });
+          }
+        }
+      }
+    })();
+
+    const player1 = new Player('玩家一', '红队');
+    const player2 = new Player('玩家二', '红队');
+    const player3 = new Player('玩家三', '红队');
+    const player4 = new Player('玩家四', '红队');
+    const player5 = new Player('玩家五', '红队');
+    const player6 = new Player('玩家六', '蓝队');
+    const player7 = new Player('玩家七', '蓝队');
+    const player8 = new Player('玩家八', '蓝队');
+    const player9 = new Player('玩家九', '蓝队');
+    const player10 = new Player('玩家十', '蓝队');
+
+    const director = new PlayerDirector();
+    director.changeTeam(player1, '蓝队')
+    player9.exit();
+
+  </script>
+
+</body>
+</html>
